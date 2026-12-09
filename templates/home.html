@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Restaurants · QuickBite{% endblock %}
+{% block content %}
+<section class="hero"><div><p class="eyebrow">GOOD FOOD, SIMPLE ORDERING</p><h1>What are you craving today?</h1><p>Discover local favourites and order in a few clicks.</p>
+<form class="searchbar" action="{{ url_for('search') }}"><input name="q" placeholder="Search restaurants or food"><button>Search</button></form></div></section>
+<h2>Available restaurants</h2>
+<div class="grid">{% for r in restaurants %}
+<a class="restaurant-card" href="{{ url_for('restaurant', restaurant_id=r.id) }}">
+<img src="{{ r.image_url or 'https://placehold.co/600x400?text=Restaurant' }}" alt="{{ r.name }}">
+<div class="card-body"><h3>{{ r.name }}</h3><p>{{ r.description }}</p><span class="accent">View menu →</span></div></a>
+{% else %}<p>No restaurants available yet.</p>{% endfor %}</div>
+{% endblock %}

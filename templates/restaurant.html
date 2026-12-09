@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ restaurant.name }}{% endblock %}{% block content %}
+<div class="page-heading"><div><p class="eyebrow">RESTAURANT MENU</p><h1>{{ restaurant.name }}</h1><p>{{ restaurant.description }}</p></div>
+<form class="searchbar compact"><input name="q" value="{{ search }}" placeholder="Search this menu"><button>Search</button></form></div>
+<div class="grid food-grid">{% for f in foods %}<article class="food-card">
+<img src="{{ f.image_url or 'https://placehold.co/600x400?text=Food' }}" alt="{{ f.name }}"><div class="card-body">
+<h3>{{ f.name }}</h3><p>{{ f.description }}</p><div class="food-bottom"><strong>₹{{ "%.2f"|format(f.price) }}</strong>
+<form method="post" action="{{ url_for('add_to_cart', food_id=f.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="number" name="quantity" value="1" min="1" max="99"><button>Add</button></form></div></div></article>
+{% else %}<p>No matching food items.</p>{% endfor %}</div>{% endblock %}

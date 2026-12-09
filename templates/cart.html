@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Your cart{% endblock %}{% block content %}
+<h1>Your cart</h1>{% if items %}<div class="panel">{% for item in items %}<div class="cart-row">
+<img src="{{ item.image_url }}" alt=""><div class="cart-info"><h3>{{ item.name }}</h3><p>{{ item.restaurant_name }} · ₹{{ "%.2f"|format(item.price) }} each</p></div>
+<form method="post" action="{{ url_for('update_cart',food_id=item.food_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="number" name="quantity" min="1" max="99" value="{{ item.quantity }}"><button>Update</button></form>
+<form method="post" action="{{ url_for('remove_cart',food_id=item.food_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger">Remove</button></form></div>{% endfor %}
+<div class="total"><strong>Total: ₹{{ "%.2f"|format(total) }}</strong><a class="button" href="{{ url_for('checkout') }}">Proceed to checkout</a></div></div>{% else %}<p>Your cart is empty. <a href="{{ url_for('home') }}">Browse restaurants</a>.</p>{% endif %}{% endblock %}

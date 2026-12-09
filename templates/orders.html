@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}My orders{% endblock %}{% block content %}
+<h1>My orders</h1>{% for order in orders %}<section class="panel order"><div class="order-head"><div><h3>Order #{{ order.id }}</h3><p>{{ order.created_at }} · COD</p></div><span class="status">{{ order.status }}</span></div>
+{% for item in details[order.id] %}<p>{{ item.food_name }} × {{ item.quantity }} — ₹{{ "%.2f"|format(item.price*item.quantity) }}</p>{% endfor %}
+<div class="total"><strong>Total: ₹{{ "%.2f"|format(order.total) }}</strong></div><p class="muted">Delivery: {{ order.delivery_address }} · {{ order.phone }}</p></section>{% else %}<p>You have not placed any orders yet.</p>{% endfor %}{% endblock %}
